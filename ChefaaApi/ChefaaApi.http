@@ -1,0 +1,11 @@
+@ChefaaApi_HostAddress = http://localhost:5037
+
+GET {{ChefaaApi_HostAddress}}/openapi/v1.json
+Accept: application/json
+
+###
+
+GET {{ChefaaApi_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
