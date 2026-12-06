@@ -36,5 +36,8 @@ public class AppDbContext : DbContext
             .WithMany(u => u.Orders)
             .HasForeignKey(o => o.CustomerId)
             .OnDelete(DeleteBehavior.Restrict);
+      
+        modelBuilder.Entity<Category>().HasData(SeedData.Categories);
+        modelBuilder.Entity<Product>().HasData(SeedData.Products);
     }
 }

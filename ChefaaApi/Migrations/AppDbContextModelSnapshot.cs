@@ -16,7 +16,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261205221220_InitialCreate";
+    public override string LastMigrationId => "20261206192424_SeedData";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -49,6 +49,36 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                 b.HasKey("CategoryId");
 
                 b.ToTable("Categories");
+
+                b.HasData(
+                    new
+                    {
+                        CategoryId = 1,
+                        Description = "Painkillers and fever reducers",
+                        Name = "Pain Relief",
+                        RequiresPrescription = false
+                    },
+                    new
+                    {
+                        CategoryId = 2,
+                        Description = "Daily vitamins and minerals",
+                        Name = "Vitamins & Supplements",
+                        RequiresPrescription = false
+                    },
+                    new
+                    {
+                        CategoryId = 3,
+                        Description = "Prescription-only antibiotics",
+                        Name = "Antibiotics",
+                        RequiresPrescription = true
+                    },
+                    new
+                    {
+                        CategoryId = 4,
+                        Description = "Moisturizers, ointments and sun protection",
+                        Name = "Skin Care",
+                        RequiresPrescription = false
+                    });
             });
 
         modelBuilder.Entity("ChefaaApi.Models.Order", b =>
@@ -152,6 +182,168 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                 b.HasIndex("CategoryId");
 
                 b.ToTable("Products");
+
+                b.HasData(
+                    new
+                    {
+                        ProductId = 1,
+                        ActiveIngredient = "Paracetamol",
+                        CategoryId = 1,
+                        ImageUrl = "https://placehold.co/300x300?text=Panadol",
+                        Name = "Panadol 500mg",
+                        Price = 25m,
+                        StockQuantity = 100
+                    },
+                    new
+                    {
+                        ProductId = 2,
+                        ActiveIngredient = "Ibuprofen",
+                        CategoryId = 1,
+                        ImageUrl = "https://placehold.co/300x300?text=Brufen",
+                        Name = "Brufen 400mg",
+                        Price = 38.5m,
+                        StockQuantity = 80
+                    },
+                    new
+                    {
+                        ProductId = 3,
+                        ActiveIngredient = "Diclofenac Potassium",
+                        CategoryId = 1,
+                        ImageUrl = "https://placehold.co/300x300?text=Cataflam",
+                        Name = "Cataflam 50mg",
+                        Price = 45m,
+                        StockQuantity = 60
+                    },
+                    new
+                    {
+                        ProductId = 4,
+                        ActiveIngredient = "Diclofenac Diethylamine",
+                        CategoryId = 1,
+                        ImageUrl = "https://placehold.co/300x300?text=Voltaren",
+                        Name = "Voltaren Emulgel",
+                        Price = 85m,
+                        StockQuantity = 40
+                    },
+                    new
+                    {
+                        ProductId = 5,
+                        ActiveIngredient = "Multivitamin",
+                        CategoryId = 2,
+                        ImageUrl = "https://placehold.co/300x300?text=Centrum",
+                        Name = "Centrum Adults",
+                        Price = 220m,
+                        StockQuantity = 50
+                    },
+                    new
+                    {
+                        ProductId = 6,
+                        ActiveIngredient = "Ascorbic Acid",
+                        CategoryId = 2,
+                        ImageUrl = "https://placehold.co/300x300?text=Vitamin+C",
+                        Name = "Vitamin C 1000mg",
+                        Price = 60m,
+                        StockQuantity = 120
+                    },
+                    new
+                    {
+                        ProductId = 7,
+                        ActiveIngredient = "Cholecalciferol",
+                        CategoryId = 2,
+                        ImageUrl = "https://placehold.co/300x300?text=Vitamin+D3",
+                        Name = "Vitamin D3 5000 IU",
+                        Price = 95m,
+                        StockQuantity = 70
+                    },
+                    new
+                    {
+                        ProductId = 8,
+                        ActiveIngredient = "Fish Oil",
+                        CategoryId = 2,
+                        ImageUrl = "https://placehold.co/300x300?text=Omega-3",
+                        Name = "Omega-3 Fish Oil",
+                        Price = 180m,
+                        StockQuantity = 45
+                    },
+                    new
+                    {
+                        ProductId = 9,
+                        ActiveIngredient = "Zinc Sulfate",
+                        CategoryId = 2,
+                        ImageUrl = "https://placehold.co/300x300?text=Zinc",
+                        Name = "Zinc 50mg",
+                        Price = 70m,
+                        StockQuantity = 90
+                    },
+                    new
+                    {
+                        ProductId = 10,
+                        ActiveIngredient = "Amoxicillin / Clavulanic Acid",
+                        CategoryId = 3,
+                        ImageUrl = "https://placehold.co/300x300?text=Augmentin",
+                        Name = "Augmentin 1g",
+                        Price = 150m,
+                        StockQuantity = 30
+                    },
+                    new
+                    {
+                        ProductId = 11,
+                        ActiveIngredient = "Azithromycin",
+                        CategoryId = 3,
+                        ImageUrl = "https://placehold.co/300x300?text=Zithromax",
+                        Name = "Zithromax 500mg",
+                        Price = 130m,
+                        StockQuantity = 25
+                    },
+                    new
+                    {
+                        ProductId = 12,
+                        ActiveIngredient = "Ciprofloxacin",
+                        CategoryId = 3,
+                        ImageUrl = "https://placehold.co/300x300?text=Ciprofloxacin",
+                        Name = "Ciprofloxacin 500mg",
+                        Price = 90m,
+                        StockQuantity = 35
+                    },
+                    new
+                    {
+                        ProductId = 13,
+                        ActiveIngredient = "Metronidazole",
+                        CategoryId = 3,
+                        ImageUrl = "https://placehold.co/300x300?text=Flagyl",
+                        Name = "Flagyl 500mg",
+                        Price = 40m,
+                        StockQuantity = 55
+                    },
+                    new
+                    {
+                        ProductId = 14,
+                        ActiveIngredient = "Glycerin",
+                        CategoryId = 4,
+                        ImageUrl = "https://placehold.co/300x300?text=Cetaphil",
+                        Name = "Cetaphil Moisturizing Cream",
+                        Price = 250m,
+                        StockQuantity = 40
+                    },
+                    new
+                    {
+                        ProductId = 15,
+                        ActiveIngredient = "Dexpanthenol",
+                        CategoryId = 4,
+                        ImageUrl = "https://placehold.co/300x300?text=Bepanthen",
+                        Name = "Bepanthen Ointment",
+                        Price = 75m,
+                        StockQuantity = 65
+                    },
+                    new
+                    {
+                        ProductId = 16,
+                        ActiveIngredient = "Zinc Oxide",
+                        CategoryId = 4,
+                        ImageUrl = "https://placehold.co/300x300?text=Sunscreen",
+                        Name = "Sunscreen SPF 50",
+                        Price = 320m,
+                        StockQuantity = 0
+                    });
             });
 
         modelBuilder.Entity("ChefaaApi.Models.User", b =>
