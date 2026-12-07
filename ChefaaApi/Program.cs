@@ -18,6 +18,8 @@ builder.Services.AddScoped<ITokenService, TokenService>();
 builder.Services.AddScoped<IAuthService, AuthService>();
 builder.Services.AddScoped<IProductService, ProductService>();
 builder.Services.AddScoped<IOrderService, OrderService>();
+builder.Services.AddScoped<IAdminOrderService, AdminOrderService>();
+builder.Services.AddScoped<IAdminCatalogService, AdminCatalogService>();
 
 // JWT authentication
 var jwt = builder.Configuration.GetSection("Jwt");
@@ -48,6 +50,13 @@ builder.Services.AddCors(options =>
 });
 
 var app = builder.Build();
+
+// Create the default admin account if it doesn't exist yet
+using (var scope = app.Services.CreateScope())
+{
+    var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+    await AdminSeeder.SeedAsync(db);
+}
 
 if (app.Environment.IsDevelopment())
 {

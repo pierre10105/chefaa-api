@@ -1,5 +1,6 @@
 using ChefaaApi.DTOs;
 using ChefaaApi.Services;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace ChefaaApi.Controllers;
@@ -9,10 +10,12 @@ namespace ChefaaApi.Controllers;
 public class ProductsController : ControllerBase
 {
     private readonly IProductService _products;
+    private readonly IAdminCatalogService _catalog;
 
-    public ProductsController(IProductService products)
+    public ProductsController(IProductService products, IAdminCatalogService catalog)
     {
         _products = products;
+        _catalog = catalog;
     }
 
     [HttpGet]
@@ -33,5 +36,38 @@ public class ProductsController : ControllerBase
             return NotFound(new { message = "Product not found." });
 
         return Ok(product);
+    }
+
+    [HttpPost]
+    [Authorize(Roles = "Admin")]
+    public async Task<ActionResult<ProductDto>> CreateProduct([FromBody] ProductSaveDto dto)
+    {
+        var result = await _catalog.CreateProductAsync(dto);
+        if (!result.Success)
+            return StatusCode(result.StatusCode, new { message = result.Error });
+
+        return CreatedAtAction(nameof(GetProduct), new { id = result.Data!.ProductId }, result.Data);
+    }
+
+    [HttpPut("{id:int}")]
+    [Authorize(Roles = "Admin")]
+    public async Task<ActionResult<ProductDto>> UpdateProduct(int id, [FromBody] ProductSaveDto dto)
+    {
+        var result = await _catalog.UpdateProductAsync(id, dto);
+        if (!result.Success)
+            return StatusCode(result.StatusCode, new { message = result.Error });
+
+        return Ok(result.Data);
+    }
+
+    [HttpDelete("{id:int}")]
+    [Authorize(Roles = "Admin")]
+    public async Task<IActionResult> DeleteProduct(int id)
+    {
+        var result = await _catalog.DeleteProductAsync(id);
+        if (!result.Success)
+            return StatusCode(result.StatusCode, new { message = result.Error });
+
+        return NoContent();
     }
 }
