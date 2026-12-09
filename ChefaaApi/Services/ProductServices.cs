@@ -55,7 +55,11 @@ public class ProductService : IProductService
                 ImageUrl = p.ImageUrl,
                 CategoryId = p.CategoryId,
                 CategoryName = p.Category!.Name,
-                RequiresPrescription = p.Category!.RequiresPrescription
+                RequiresPrescription = p.Category!.RequiresPrescription,
+                AverageRating = ReviewService.RoundAverage(_db.Reviews
+                    .Where(r => r.ProductId == p.ProductId)
+                    .Average(r => (double?)r.Rating)),
+                ReviewCount = _db.Reviews.Count(r => r.ProductId == p.ProductId)
             })
             .ToListAsync();
 
@@ -84,7 +88,11 @@ public class ProductService : IProductService
                 ImageUrl = p.ImageUrl,
                 CategoryId = p.CategoryId,
                 CategoryName = p.Category!.Name,
-                RequiresPrescription = p.Category!.RequiresPrescription
+                RequiresPrescription = p.Category!.RequiresPrescription,
+                AverageRating = ReviewService.RoundAverage(_db.Reviews
+                    .Where(r => r.ProductId == p.ProductId)
+                    .Average(r => (double?)r.Rating)),
+                ReviewCount = _db.Reviews.Count(r => r.ProductId == p.ProductId)
             })
             .FirstOrDefaultAsync();
     }

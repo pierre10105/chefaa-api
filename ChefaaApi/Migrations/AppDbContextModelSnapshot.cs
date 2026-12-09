@@ -16,7 +16,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261206192424_SeedData";
+    public override string LastMigrationId => "20261209220211_AddReviews";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -346,6 +346,43 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                     });
             });
 
+        modelBuilder.Entity("ChefaaApi.Models.Review", b =>
+            {
+                var reviewId = b.Property<int>("ReviewId")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("integer");
+
+                NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(reviewId);
+
+                b.Property<string>("Comment")
+                    .HasMaxLength(500)
+                    .HasColumnType("character varying(500)");
+
+                b.Property<DateTime>("CreatedAt")
+                    .HasColumnType("timestamp with time zone");
+
+                b.Property<int>("ProductId")
+                    .HasColumnType("integer");
+
+                b.Property<int>("Rating")
+                    .HasColumnType("integer");
+
+                b.Property<int>("UserId")
+                    .HasColumnType("integer");
+
+                b.HasKey("ReviewId");
+
+                b.HasIndex("ProductId");
+
+                b.HasIndex("UserId", "ProductId")
+                    .IsUnique();
+
+                b.ToTable("Reviews", t =>
+                    {
+                        t.HasCheckConstraint("CK_Reviews_Rating", "\"Rating\" BETWEEN 1 AND 5");
+                    });
+            });
+
         modelBuilder.Entity("ChefaaApi.Models.User", b =>
             {
                 var userId = b.Property<int>("UserId")
@@ -383,6 +420,33 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                     .IsUnique();
 
                 b.ToTable("Users");
+            });
+
+        modelBuilder.Entity("ChefaaApi.Models.WishlistItem", b =>
+            {
+                var wishlistItemId = b.Property<int>("WishlistItemId")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("integer");
+
+                NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(wishlistItemId);
+
+                b.Property<DateTime>("AddedAt")
+                    .HasColumnType("timestamp with time zone");
+
+                b.Property<int>("ProductId")
+                    .HasColumnType("integer");
+
+                b.Property<int>("UserId")
+                    .HasColumnType("integer");
+
+                b.HasKey("WishlistItemId");
+
+                b.HasIndex("ProductId");
+
+                b.HasIndex("UserId", "ProductId")
+                    .IsUnique();
+
+                b.ToTable("WishlistItems");
             });
 
         modelBuilder.Entity("ChefaaApi.Models.Order", b =>
@@ -424,6 +488,42 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                     .IsRequired();
 
                 b.Navigation("Category");
+            });
+
+        modelBuilder.Entity("ChefaaApi.Models.Review", b =>
+            {
+                b.HasOne("ChefaaApi.Models.Product", "Product")
+                    .WithMany()
+                    .HasForeignKey("ProductId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
+
+                b.HasOne("ChefaaApi.Models.User", "User")
+                    .WithMany()
+                    .HasForeignKey("UserId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
+
+                b.Navigation("Product");
+
+                b.Navigation("User");
+            });
+
+        modelBuilder.Entity("ChefaaApi.Models.WishlistItem", b =>
+            {
+                b.HasOne("ChefaaApi.Models.Product", "Product")
+                    .WithMany()
+                    .HasForeignKey("ProductId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
+
+                b.HasOne("ChefaaApi.Models.User", null)
+                    .WithMany()
+                    .HasForeignKey("UserId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
+
+                b.Navigation("Product");
             });
 
         modelBuilder.Entity("ChefaaApi.Models.Category", b =>

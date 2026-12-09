@@ -36,7 +36,11 @@ public class AdminStockService : IAdminStockService
                 ImageUrl = p.ImageUrl,
                 CategoryId = p.CategoryId,
                 CategoryName = p.Category!.Name,
-                RequiresPrescription = p.Category!.RequiresPrescription
+                RequiresPrescription = p.Category!.RequiresPrescription,
+                AverageRating = ReviewService.RoundAverage(_db.Reviews
+                    .Where(r => r.ProductId == p.ProductId)
+                    .Average(r => (double?)r.Rating)),
+                ReviewCount = _db.Reviews.Count(r => r.ProductId == p.ProductId)
             })
             .ToListAsync();
     }
@@ -56,6 +60,10 @@ public class AdminStockService : IAdminStockService
         product.StockQuantity += quantity;
         await _db.SaveChangesAsync();
 
+        var ratings = _db.Reviews.Where(r => r.ProductId == productId);
+        var averageRating = ReviewService.RoundAverage(await ratings.AverageAsync(r => (double?)r.Rating));
+        var reviewCount = await ratings.CountAsync();
+
         return ServiceResult<ProductDto>.Ok(new ProductDto
         {
             ProductId = product.ProductId,
@@ -66,7 +74,9 @@ public class AdminStockService : IAdminStockService
             ImageUrl = product.ImageUrl,
             CategoryId = product.CategoryId,
             CategoryName = product.Category!.Name,
-            RequiresPrescription = product.Category.RequiresPrescription
+            RequiresPrescription = product.Category.RequiresPrescription,
+            AverageRating = averageRating,
+            ReviewCount = reviewCount
         });
     }
 }

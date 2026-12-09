@@ -66,7 +66,12 @@ public class AdminCatalogService : IAdminCatalogService
         product.CategoryId = dto.CategoryId;
 
         await _db.SaveChangesAsync();
-        return ServiceResult<ProductDto>.Ok(ToProductDto(product, category));
+
+        var result = ToProductDto(product, category);
+        var ratings = _db.Reviews.Where(r => r.ProductId == id);
+        result.AverageRating = ReviewService.RoundAverage(await ratings.AverageAsync(r => (double?)r.Rating));
+        result.ReviewCount = await ratings.CountAsync();
+        return ServiceResult<ProductDto>.Ok(result);
     }
 
     public async Task<ServiceResult<bool>> DeleteProductAsync(int id)
