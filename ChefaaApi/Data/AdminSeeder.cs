@@ -33,5 +33,7 @@ public static class AdminSeeder
             """SELECT setval(pg_get_serial_sequence('"Products"', 'ProductId'), COALESCE((SELECT MAX("ProductId") FROM "Products"), 1))""");
         await db.Database.ExecuteSqlRawAsync(
             """SELECT setval(pg_get_serial_sequence('"Categories"', 'CategoryId'), COALESCE((SELECT MAX("CategoryId") FROM "Categories"), 1))""");
+        await db.Database.ExecuteSqlRawAsync(
+            """SELECT setval(pg_get_serial_sequence('"Suppliers"', 'SupplierId'), COALESCE((SELECT MAX("SupplierId") FROM "Suppliers"), 1))""");
     }
 }

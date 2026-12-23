@@ -32,6 +32,14 @@ public class AdminCatalogService : IAdminCatalogService
         if (category == null)
             return ServiceResult<ProductDto>.Fail("Category not found.");
 
+        Supplier? supplier = null;
+        if (dto.SupplierId.HasValue)
+        {
+            supplier = await _db.Suppliers.FindAsync(dto.SupplierId.Value);
+            if (supplier == null)
+                return ServiceResult<ProductDto>.Fail("Supplier not found.");
+        }
+
         var product = new Product
         {
             Name = dto.Name.Trim(),
@@ -39,13 +47,14 @@ public class AdminCatalogService : IAdminCatalogService
             Price = dto.Price,
             StockQuantity = dto.StockQuantity,
             ImageUrl = dto.ImageUrl?.Trim() ?? "",
-            CategoryId = dto.CategoryId
+            CategoryId = dto.CategoryId,
+            SupplierId = dto.SupplierId
         };
 
         _db.Products.Add(product);
         await _db.SaveChangesAsync();
 
-        return ServiceResult<ProductDto>.Ok(ToProductDto(product, category));
+        return ServiceResult<ProductDto>.Ok(ToProductDto(product, category, supplier));
     }
 
     public async Task<ServiceResult<ProductDto>> UpdateProductAsync(int id, ProductSaveDto dto)
@@ -58,16 +67,25 @@ public class AdminCatalogService : IAdminCatalogService
         if (category == null)
             return ServiceResult<ProductDto>.Fail("Category not found.");
 
+        Supplier? supplier = null;
+        if (dto.SupplierId.HasValue)
+        {
+            supplier = await _db.Suppliers.FindAsync(dto.SupplierId.Value);
+            if (supplier == null)
+                return ServiceResult<ProductDto>.Fail("Supplier not found.");
+        }
+
         product.Name = dto.Name.Trim();
         product.ActiveIngredient = dto.ActiveIngredient.Trim();
         product.Price = dto.Price;
         product.StockQuantity = dto.StockQuantity;
         product.ImageUrl = dto.ImageUrl?.Trim() ?? "";
         product.CategoryId = dto.CategoryId;
+        product.SupplierId = dto.SupplierId;
 
         await _db.SaveChangesAsync();
 
-        var result = ToProductDto(product, category);
+        var result = ToProductDto(product, category, supplier);
         var ratings = _db.Reviews.Where(r => r.ProductId == id);
         result.AverageRating = ReviewService.RoundAverage(await ratings.AverageAsync(r => (double?)r.Rating));
         result.ReviewCount = await ratings.CountAsync();
@@ -136,7 +154,7 @@ public class AdminCatalogService : IAdminCatalogService
         return ServiceResult<bool>.Ok(true);
     }
 
-    private static ProductDto ToProductDto(Product p, Category c) => new()
+    private static ProductDto ToProductDto(Product p, Category c, Supplier? s) => new()
     {
         ProductId = p.ProductId,
         Name = p.Name,
@@ -146,7 +164,9 @@ public class AdminCatalogService : IAdminCatalogService
         ImageUrl = p.ImageUrl,
         CategoryId = p.CategoryId,
         CategoryName = c.Name,
-        RequiresPrescription = c.RequiresPrescription
+        RequiresPrescription = c.RequiresPrescription,
+        SupplierId = p.SupplierId,
+        SupplierName = s?.Name
     };
 
     private static CategoryDto ToCategoryDto(Category c) => new()

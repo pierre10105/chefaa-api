@@ -4,6 +4,7 @@ public class Product
 {
     public int ProductId { get; set; }
     public int CategoryId { get; set; }
+    public int? SupplierId { get; set; }
     public string Name { get; set; } = string.Empty;
     public string ActiveIngredient { get; set; } = string.Empty;
     public decimal Price { get; set; }
@@ -11,4 +12,5 @@ public class Product
     public string ImageUrl { get; set; } = string.Empty;
 
     public Category? Category { get; set; }
+    public Supplier? Supplier { get; set; }
 }

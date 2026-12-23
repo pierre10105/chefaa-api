@@ -21,4 +21,7 @@ public class ProductSaveDto
 
     [Range(1, int.MaxValue)]
     public int CategoryId { get; set; }
+
+    [Range(1, int.MaxValue)]
+    public int? SupplierId { get; set; }
 }

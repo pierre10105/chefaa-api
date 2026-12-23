@@ -16,7 +16,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261209220211_AddReviews";
+    public override string LastMigrationId => "20261222151721_AddSuppliers";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -177,9 +177,14 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                 b.Property<int>("StockQuantity")
                     .HasColumnType("integer");
 
+                b.Property<int?>("SupplierId")
+                    .HasColumnType("integer");
+
                 b.HasKey("ProductId");
 
                 b.HasIndex("CategoryId");
+
+                b.HasIndex("SupplierId");
 
                 b.ToTable("Products");
 
@@ -192,7 +197,8 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                         ImageUrl = "https://placehold.co/300x300?text=Panadol",
                         Name = "Panadol 500mg",
                         Price = 25m,
-                        StockQuantity = 100
+                        StockQuantity = 100,
+                        SupplierId = 1
                     },
                     new
                     {
@@ -202,7 +208,8 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                         ImageUrl = "https://placehold.co/300x300?text=Brufen",
                         Name = "Brufen 400mg",
                         Price = 38.5m,
-                        StockQuantity = 80
+                        StockQuantity = 80,
+                        SupplierId = 2
                     },
                     new
                     {
@@ -212,7 +219,8 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                         ImageUrl = "https://placehold.co/300x300?text=Cataflam",
                         Name = "Cataflam 50mg",
                         Price = 45m,
-                        StockQuantity = 60
+                        StockQuantity = 60,
+                        SupplierId = 3
                     },
                     new
                     {
@@ -222,7 +230,8 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                         ImageUrl = "https://placehold.co/300x300?text=Voltaren",
                         Name = "Voltaren Emulgel",
                         Price = 85m,
-                        StockQuantity = 40
+                        StockQuantity = 40,
+                        SupplierId = 3
                     },
                     new
                     {
@@ -232,7 +241,8 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                         ImageUrl = "https://placehold.co/300x300?text=Centrum",
                         Name = "Centrum Adults",
                         Price = 220m,
-                        StockQuantity = 50
+                        StockQuantity = 50,
+                        SupplierId = 4
                     },
                     new
                     {
@@ -242,7 +252,8 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                         ImageUrl = "https://placehold.co/300x300?text=Vitamin+C",
                         Name = "Vitamin C 1000mg",
                         Price = 60m,
-                        StockQuantity = 120
+                        StockQuantity = 120,
+                        SupplierId = 1
                     },
                     new
                     {
@@ -252,7 +263,8 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                         ImageUrl = "https://placehold.co/300x300?text=Vitamin+D3",
                         Name = "Vitamin D3 5000 IU",
                         Price = 95m,
-                        StockQuantity = 70
+                        StockQuantity = 70,
+                        SupplierId = 5
                     },
                     new
                     {
@@ -262,7 +274,8 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                         ImageUrl = "https://placehold.co/300x300?text=Omega-3",
                         Name = "Omega-3 Fish Oil",
                         Price = 180m,
-                        StockQuantity = 45
+                        StockQuantity = 45,
+                        SupplierId = 4
                     },
                     new
                     {
@@ -272,7 +285,8 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                         ImageUrl = "https://placehold.co/300x300?text=Zinc",
                         Name = "Zinc 50mg",
                         Price = 70m,
-                        StockQuantity = 90
+                        StockQuantity = 90,
+                        SupplierId = 5
                     },
                     new
                     {
@@ -282,7 +296,8 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                         ImageUrl = "https://placehold.co/300x300?text=Augmentin",
                         Name = "Augmentin 1g",
                         Price = 150m,
-                        StockQuantity = 30
+                        StockQuantity = 30,
+                        SupplierId = 2
                     },
                     new
                     {
@@ -292,7 +307,8 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                         ImageUrl = "https://placehold.co/300x300?text=Zithromax",
                         Name = "Zithromax 500mg",
                         Price = 130m,
-                        StockQuantity = 25
+                        StockQuantity = 25,
+                        SupplierId = 1
                     },
                     new
                     {
@@ -302,7 +318,8 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                         ImageUrl = "https://placehold.co/300x300?text=Ciprofloxacin",
                         Name = "Ciprofloxacin 500mg",
                         Price = 90m,
-                        StockQuantity = 35
+                        StockQuantity = 35,
+                        SupplierId = 5
                     },
                     new
                     {
@@ -312,7 +329,8 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                         ImageUrl = "https://placehold.co/300x300?text=Flagyl",
                         Name = "Flagyl 500mg",
                         Price = 40m,
-                        StockQuantity = 55
+                        StockQuantity = 55,
+                        SupplierId = 3
                     },
                     new
                     {
@@ -322,7 +340,8 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                         ImageUrl = "https://placehold.co/300x300?text=Cetaphil",
                         Name = "Cetaphil Moisturizing Cream",
                         Price = 250m,
-                        StockQuantity = 40
+                        StockQuantity = 40,
+                        SupplierId = 4
                     },
                     new
                     {
@@ -332,7 +351,8 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                         ImageUrl = "https://placehold.co/300x300?text=Bepanthen",
                         Name = "Bepanthen Ointment",
                         Price = 75m,
-                        StockQuantity = 65
+                        StockQuantity = 65,
+                        SupplierId = 2
                     },
                     new
                     {
@@ -342,7 +362,8 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                         ImageUrl = "https://placehold.co/300x300?text=Sunscreen",
                         Name = "Sunscreen SPF 50",
                         Price = 320m,
-                        StockQuantity = 0
+                        StockQuantity = 0,
+                        SupplierId = 1
                     });
             });
 
@@ -380,6 +401,63 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                 b.ToTable("Reviews", t =>
                     {
                         t.HasCheckConstraint("CK_Reviews_Rating", "\"Rating\" BETWEEN 1 AND 5");
+                    });
+            });
+
+        modelBuilder.Entity("ChefaaApi.Models.Supplier", b =>
+            {
+                var supplierId = b.Property<int>("SupplierId")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("integer");
+
+                NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(supplierId);
+
+                b.Property<string>("Country")
+                    .HasMaxLength(60)
+                    .HasColumnType("character varying(60)");
+
+                b.Property<string>("Name")
+                    .IsRequired()
+                    .HasMaxLength(100)
+                    .HasColumnType("character varying(100)");
+
+                b.HasKey("SupplierId");
+
+                b.HasIndex("Name")
+                    .IsUnique();
+
+                b.ToTable("Suppliers");
+
+                b.HasData(
+                    new
+                    {
+                        SupplierId = 1,
+                        Country = "Egypt",
+                        Name = "Ibnsina Pharma"
+                    },
+                    new
+                    {
+                        SupplierId = 2,
+                        Country = "Egypt",
+                        Name = "United Company of Pharmacists"
+                    },
+                    new
+                    {
+                        SupplierId = 3,
+                        Country = "Egypt",
+                        Name = "Pharma Overseas"
+                    },
+                    new
+                    {
+                        SupplierId = 4,
+                        Country = "Egypt",
+                        Name = "Multipharma"
+                    },
+                    new
+                    {
+                        SupplierId = 5,
+                        Country = "Egypt",
+                        Name = "Egyptian Pharmaceutical Trading Company"
                     });
             });
 
@@ -487,7 +565,14 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                     .OnDelete(DeleteBehavior.Cascade)
                     .IsRequired();
 
+                b.HasOne("ChefaaApi.Models.Supplier", "Supplier")
+                    .WithMany("Products")
+                    .HasForeignKey("SupplierId")
+                    .OnDelete(DeleteBehavior.Restrict);
+
                 b.Navigation("Category");
+
+                b.Navigation("Supplier");
             });
 
         modelBuilder.Entity("ChefaaApi.Models.Review", b =>
@@ -534,6 +619,11 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
         modelBuilder.Entity("ChefaaApi.Models.Order", b =>
             {
                 b.Navigation("OrderItems");
+            });
+
+        modelBuilder.Entity("ChefaaApi.Models.Supplier", b =>
+            {
+                b.Navigation("Products");
             });
 
         modelBuilder.Entity("ChefaaApi.Models.User", b =>

@@ -28,6 +28,12 @@ public class ProductsController : ControllerBase
         return Ok(await _products.GetProductsAsync(search, categoryId, page, pageSize));
     }
 
+    [HttpGet("best-sellers")]
+    public async Task<ActionResult<List<ProductDto>>> GetBestSellers([FromQuery] int take = 8)
+    {
+        return Ok(await _products.GetBestSellersAsync(take));
+    }
+
     [HttpGet("{id:int}")]
     public async Task<ActionResult<ProductDto>> GetProduct(int id)
     {

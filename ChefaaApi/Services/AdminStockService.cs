@@ -40,7 +40,9 @@ public class AdminStockService : IAdminStockService
                 AverageRating = ReviewService.RoundAverage(_db.Reviews
                     .Where(r => r.ProductId == p.ProductId)
                     .Average(r => (double?)r.Rating)),
-                ReviewCount = _db.Reviews.Count(r => r.ProductId == p.ProductId)
+                ReviewCount = _db.Reviews.Count(r => r.ProductId == p.ProductId),
+                SupplierId = p.SupplierId,
+                SupplierName = p.Supplier != null ? p.Supplier.Name : null
             })
             .ToListAsync();
     }
@@ -52,6 +54,7 @@ public class AdminStockService : IAdminStockService
 
         var product = await _db.Products
             .Include(p => p.Category)
+            .Include(p => p.Supplier)
             .FirstOrDefaultAsync(p => p.ProductId == productId);
 
         if (product == null)
@@ -76,7 +79,9 @@ public class AdminStockService : IAdminStockService
             CategoryName = product.Category!.Name,
             RequiresPrescription = product.Category.RequiresPrescription,
             AverageRating = averageRating,
-            ReviewCount = reviewCount
+            ReviewCount = reviewCount,
+            SupplierId = product.SupplierId,
+            SupplierName = product.Supplier?.Name
         });
     }
 }

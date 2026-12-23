@@ -13,4 +13,7 @@ public class ProductDto
     public bool RequiresPrescription { get; set; }
     public double AverageRating { get; set; }
     public int ReviewCount { get; set; }
+    public int? SupplierId { get; set; }
+    public string? SupplierName { get; set; }
+    public int UnitsSold { get; set; }
 }

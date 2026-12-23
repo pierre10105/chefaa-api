@@ -51,7 +51,9 @@ public class WishlistService : IWishlistService
                 AverageRating = ReviewService.RoundAverage(_db.Reviews
                     .Where(r => r.ProductId == w.ProductId)
                     .Average(r => (double?)r.Rating)),
-                ReviewCount = _db.Reviews.Count(r => r.ProductId == w.ProductId)
+                ReviewCount = _db.Reviews.Count(r => r.ProductId == w.ProductId),
+                SupplierId = w.Product.SupplierId,
+                SupplierName = w.Product.Supplier != null ? w.Product.Supplier.Name : null
             })
             .ToListAsync();
     }
